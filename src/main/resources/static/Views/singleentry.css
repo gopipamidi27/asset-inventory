@@ -19,7 +19,7 @@
     border-radius: 5px;
     border: 1px solid black;
 }
-.assetbuttons  button{
+.assetbuttons  button,.assetcolumns button{
     background-color:  rgb(19, 108, 175);
     color: white;
     width: 125px;
@@ -27,7 +27,7 @@
     border: 1px solid  rgb(19, 108, 175);
     border-radius: 10px;
 }
-.assetbuttons button:hover{
+.assetbuttons button:hover , .assetcolumns button:hover{
     background-color: white ;
     border: 1px solid  rgb(19, 108, 175);
     color:  rgb(19, 108, 175);
