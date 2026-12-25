@@ -48,13 +48,26 @@ function generatehandover(){
                             <span>IT Department</span>
                             <span>Date : ${formatdate}</span>
                         </div>
-
-                        <div style="display: flex; flex-direction: column; margin-left: 15px; padding: 20px 0; border-bottom: 2px dotted black;">
-                            <div style="margin: 5px;">Staff Name : <strong>${sname}</strong></div>
-                            <div style="margin: 5px;">Staff ID : <strong>${sid}</strong></div>
-                            <div style="margin: 5px;">Department : <strong>${dept}</strong></div>
+                        <table style="margin-left: 15px; padding: 20px 0; border-bottom: 2px dotted black; width: 95%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 130px; padding: 4px 0;">Staff ID</td>
+                                <td style="width: 15px; padding: 4px 0;">:</td>
+                                <td style="padding: 4px 0;"><strong>${sid}</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 130px; padding: 4px 0;">Staff Name</td>
+                                <td style="width: 15px; padding: 4px 0;">:</td>
+                                <td style="padding: 4px 0;"><strong>${sname}</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 130px; padding: 4px 0;">Department</td>
+                                <td style="width: 15px; padding: 4px 0;">:</td>
+                                <td style="padding: 4px 0;"><strong>${dept}</strong></td>
+                            </tr>
+                        </table>
+                        <div style="position: absolute; top: 60%; left: 50%; transform: translate(-50% ,-50%) rotate(-30deg); font-size: 150px;font-weight: bold; color: rgba(0,0,0,0.12); white-space: nowrap; z-index: 0">
+                            Boutiqaat
                         </div>
-
                         <div style="line-height: 1.5;">
                             <p style="margin: 20px;">This letter is signed in agreement by you, accepting the following terms and conditions before getting started with your laptop.</p>
                             <p style="margin: 20px;">1) You have been given <strong style="color: red;">${aname} ${amodel}</strong> with serial no. <strong style="color: red;">${aserial}</strong> and tag no. <strong style="color: red;">${atag}</strong> with its charger in an intact condition.</p>
@@ -70,6 +83,7 @@ function generatehandover(){
                             <span>IT Staff Name & Signature</span>
                             <span>IT Manager</span>
                         </div>
+
                     </div>
                 `;
                 const options = {
