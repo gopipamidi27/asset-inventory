@@ -88,13 +88,13 @@ async function assets() {
     nodelist[7].value = result.os_info;
     nodelist[8].value = result.location;
     if(result.handover_form)
-        hf.innerHTML = `${result.assettag}.pdf`;
+        hf.textContent = `${result.assettag}.pdf`;
 }
 function reset(){
     nodelist.forEach(ele =>{
         ele.value = "";
     });
-    hf.innerHTML = "upload File";
+    hf.innerHTML = "Upload File";
 }
 
 nodelist[0].addEventListener('focus',()=>{
@@ -129,7 +129,7 @@ function savedata(){
         sl.style.display = "inline-block";
         sl.innerHTML = "Please enter location";
     }
-    else if(nodelist[9].value == ""){
+    else if(hf.textContent === "" && nodelist[9].value == ""){
         sl.style.display = "inline-block";
         sl.innerHTML = "Please upload HandoverForm";
     }

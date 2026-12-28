@@ -81,7 +81,7 @@ function resultdata(result){
         <td>${ele.os_info || ""}</td>
         <td>${ele.location || ""}</td>
         <td>${hf}</td>
-        ${userrole === 'admin' || userrole === 'master' ?
+        ${userrole === 'admin' || userrole === 'super' ?
             `<td><button class = "edit" onclick = "editasset('${ele.assettag}')">Edit</button></td>`: ''}
         `;
         tdata.appendChild(row);

@@ -16,6 +16,10 @@ function resultdata(result){
         <td>${element.userrole}</td>
         <td><button id = "edit" onclick = "edituser('${element.employee_id}')">Edit</button></td>
         `;
+		if (element.userrole === 'super'){
+			return ;
+			
+		}
         user.appendChild(row);
     });
 }

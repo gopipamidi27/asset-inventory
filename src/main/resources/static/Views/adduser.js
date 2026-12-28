@@ -19,6 +19,8 @@ async function edit(uid){
     items[0].value = result.employee_id;
     items[0].disabled = true;
     items[1].value = result.employee_name;
+	items[2].value = result.password ;
+	items[3].value = result.password ;
     items[4].value = result.userrole;
 }
 uploadfile.addEventListener('click',()=>{
