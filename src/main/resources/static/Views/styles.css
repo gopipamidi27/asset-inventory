@@ -45,7 +45,7 @@ button{
     border: none;
     padding: 5px;
     cursor: pointer;
-    text-align: left;
+    text-align: center;
     transition: transform 0.3s;
 }
 .menu button{

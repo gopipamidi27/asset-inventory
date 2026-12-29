@@ -32,13 +32,13 @@ a{
     height: 100%;
     background-color:  rgb(19, 108, 175);
 }
-button{
+/*button{
     color: white;
     background: none;
     border: none;
     padding: 5px;
     cursor: pointer;
-}
+}*/
 .menuitem,.assetmenuitem{
     position: relative;
     z-index: 10 ;

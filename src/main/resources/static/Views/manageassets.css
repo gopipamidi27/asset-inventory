@@ -38,7 +38,7 @@ a{
     border: none;
     padding: 5px;
     cursor: pointer;
-} */
+} 
 button{
     color:white;
     background: none;
@@ -55,7 +55,7 @@ button{
 }
 button:hover{
     background-color: rgb(37, 84, 120);
-}
+}*/
 
 .menuitem,.assetmenuitem{
     position: relative;
@@ -165,4 +165,5 @@ tr{
 .edit:hover{
     background-color: white;
     color: rgb(7, 210, 7);
+    border:1px solid  rgb(7, 210, 7);
 }
