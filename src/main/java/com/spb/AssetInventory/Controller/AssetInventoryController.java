@@ -150,10 +150,10 @@ public class AssetInventoryController {
 				.header("CONTENT-DISPOSITION","attachment;filename=\""+filename+"\"")
 				.body(assetslist);
 	}
-	@GetMapping("downloadhandover/{id}")
-	public ResponseEntity<?> downloadhandover(@PathVariable String id){
+	@GetMapping("downloadhandover/{id}/{empid}/{empname}")
+	public ResponseEntity<?> downloadhandover(@PathVariable String id, @PathVariable String empid, @PathVariable String empname){
 		byte[] handover = assetInventoryService.handover(id);
-			String filename = id+".pdf" ;
+			String filename = empname+" "+empid+".pdf" ;
 			return ResponseEntity.ok()
 					.header("Content-Type","application/pdf")
 					.header("Content-Disposition","inline;filename=\""+filename+"\"")

@@ -66,7 +66,7 @@ function resultdata(result){
         row.className = "trow";
         let hf = "";
         if(ele.handover_form){
-            hf = `<a href = "/downloadhandover/${ele.assettag}" target ="_blank">${ele.employeeid}</a>`;
+            hf = `<a href = "/downloadhandover/${ele.assettag}/${ele.employeeid}/${ele.employee_name}" target ="_blank">${ele.employeeid}</a>`;
         }
         else 
             hf = "No Handoveform";
