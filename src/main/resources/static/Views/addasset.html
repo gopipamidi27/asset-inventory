@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Welcome</title>
+        <link rel="stylesheet" href="addasset.css"/>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class = "assetinfo" id = "assetinfo">
+            <span id = "assetdata">Welcome user</span>
+            <a href = "../index.html" class="logout">Logout</a>
+        </div>
+        <div class = "menu" id = "menu">
+            <button id = "home" onclick="window.location.href='homepage.html'">Home</button>
+            <button id = "addasset" onclick="menuitemview(event)">Add Asset Info</button>
+            <button id = "viewasset" onclick="assetsmenu(event)">Assets</button>
+        </div>
+        <div class = "menuitem" id = "menuitem">
+            <button id ="uploadmultiple">Upload File</button>
+            <button id = "singleentry">Add Assets</button>
+        </div>
+        <div class = "assetmenuitem" id = "assetmenuitem">
+            <button id = "updateasset" onclick="window.location.href='manageassets.html'">View/Edit Assets</button>
+        </div>
+        <div class = "assetinformation" id="assetinformation">
+            <h2>Add Asset Information</h2>
+            <div class="assetdata">
+            <label>Asset Tag</label>
+            <input type="text" id="assettag">
+            </div>
+            <div class="assetdata">
+            <label>Asset SerialNumber</label>
+            <input type="text" id="assetserialnumber">
+            </div>
+            <div class="assetdata">
+                <label>Asset Model</label>
+                <input type="text" id="assetmodel">
+            </div>
+            <div>
+            <button id="saveasset" onclick="saveasset()">Save</button>
+            </div>
+            <span id = "status"></span>
+        </div>
+
+        <script src = "addasset.js"></script>
+    </body>
+</html>

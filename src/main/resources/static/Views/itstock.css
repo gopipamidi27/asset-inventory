@@ -1,0 +1,58 @@
+.userslist{
+     position: fixed;
+    left : 15%;
+    top : 100px;
+    margin: 20px 30px;
+    width: 600px;
+    overflow-x: auto;
+    height: auto;
+    border-bottom: 1px solid rgb(12, 12, 12);
+}
+.usertable{
+    width: 600px;
+    border-collapse: collapse;
+    
+}
+th{
+    background-color:   rgb(19, 108, 175);
+    color: white;
+    height: 50px;
+    border: 1px solid  white;
+}
+tr{
+    text-align: center;
+    height: 50px;
+    border-left: 0.5px dotted rgb(19, 108, 175);
+    border-right: 0.5px dotted rgb(19, 108, 175);
+    border-bottom: 1px solid  rgb(19, 108, 175);
+}
+/* tr:hover{
+    background-color: rgb(116, 113, 113);
+} */
+#edit{
+    background-color: rgb(119, 210, 119);
+    height: 30px;
+    width: 80px;
+    color: white;
+    border: 1px solid rgb(119, 210, 119);
+    border-radius: 10px;
+}
+#edit:hover{
+    background-color: white;
+    color: rgb(7, 210, 7);
+}
+#newuser{
+    position: fixed;
+    top : 80px;
+    left : 18%;
+    background-color: rgb(19, 108, 175);
+    color: white;
+    border: 1px solid rgb(19, 108, 175);
+    border-radius: 10px;
+    width: 100px;
+    height: 25px;
+}
+#newuser:hover{
+    background-color: white;
+    color: rgb(19, 108, 175);
+}
