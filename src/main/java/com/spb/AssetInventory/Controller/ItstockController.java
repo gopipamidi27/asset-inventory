@@ -1,8 +1,14 @@
 package com.spb.AssetInventory.Controller;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,7 +22,8 @@ public class ItstockController {
 	@PostMapping("/saveitstock/")
 	public ResponseEntity<?> saveitstock(@RequestParam String assettag,
 										 @RequestParam String assetserialnumber,
-										 @RequestParam String assetmodel){
+										 @RequestParam String assetmodel,
+										 @RequestParam String location){
 		if(itstockServices.existsByAssettagIgnoreCase(assettag)) {
 			return ResponseEntity.ok("Assettag already registered");
 		}
@@ -27,10 +34,33 @@ public class ItstockController {
 		itstock.setAssettag(assettag);
 		itstock.setAssetserialnumber(assetserialnumber);
 		itstock.setAssetmodel(assetmodel);
+		itstock.setLocation(location);
 		itstockServices.save(itstock);
 		return ResponseEntity.ok("Stock Details Saved");
 		
 	}
-	
-
+	@GetMapping("/stocklist/")
+	public ResponseEntity<?> stocklist(){
+		List<Itstock> itstocklist = itstockServices.findAll();
+		return ResponseEntity.ok(itstocklist);
+		
+	}
+	@GetMapping("/stocklist/{id}")
+	public ResponseEntity<?> stocklistforID(@PathVariable String id){
+		Optional<Itstock> itstock = itstockServices.findById(id);
+		return ResponseEntity.ok(itstock);	
+	}
+	@PutMapping("/updatestock/")
+	public ResponseEntity<?> updatedetails(@RequestParam String assettag,
+			 @RequestParam String assetserialnumber,
+			 @RequestParam String assetmodel,
+			 @RequestParam String location){
+		Itstock itstock = new Itstock();
+		itstock.setAssettag(assettag);
+		itstock.setAssetserialnumber(assetserialnumber);
+		itstock.setAssetmodel(assetmodel);
+		itstock.setLocation(location);
+		itstockServices.save(itstock);
+		return ResponseEntity.ok("Stock Details Updated");
+	}
 }

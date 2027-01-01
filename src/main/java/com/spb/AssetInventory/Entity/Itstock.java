@@ -9,13 +9,22 @@ public class Itstock {
 	private String assettag ;
 	private String assetserialnumber ;
 	private String assetmodel ;
+	private String location;
 	
 	public Itstock() {}
-	public Itstock(String assettag, String assetserialnumber, String assetmodel) {
+	public Itstock(String assettag, String assetserialnumber, String assetmodel, String location) {
 		super();
 		this.assettag = assettag;
 		this.assetserialnumber = assetserialnumber;
 		this.assetmodel = assetmodel;
+		this.location = location;
+	}
+	
+	public String getLocation() {
+		return location;
+	}
+	public void setLocation(String location) {
+		this.location = location;
 	}
 	public String getAssettag() {
 		return assettag;

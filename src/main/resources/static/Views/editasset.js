@@ -30,9 +30,8 @@ if(userrole === 'user'){
 if(userrole === 'admin'){
     menu3?.style.setProperty('display','none');
 }
+assets();	
 
-
-assets();
 uploadfile.addEventListener('click',()=>{
     window.location.href = "uploadmultiple.html";
     menuitem1?.style.setProperty('display','none');
@@ -74,7 +73,8 @@ infile.addEventListener('change',()=>{
         hf.textContent = "Upload File";
 });
 async function assets() {
-    const res = await fetch(`/inventory/${assttag}`);
+    let res = await fetch(`/inventory/${assttag}`)
+	if(res.ok){
     result = await res.json();
     nodelist[0].value = result.employeeid;
     nodelist[1].value = result.employee_name;
@@ -89,6 +89,24 @@ async function assets() {
     nodelist[8].value = result.location;
     if(result.handover_form)
         hf.textContent = `${result.assettag}.pdf`;
+	}
+	else{
+		const res = await fetch(`/stocklist/${assttag}`);
+			result = await res.json();
+				nodelist[0].value = "";
+			    nodelist[1].value = "";
+			    nodelist[2].value = "";
+			    nodelist[3].value = result.assettag;
+			    nodelist[3].disabled = true;
+			    nodelist[4].value = "";
+			    nodelist[5].value = result.assetmodel;
+			    nodelist[6].value = result.assetserialnumber;
+			    nodelist[6].disabled = true;
+			    nodelist[7].value = "";
+			    nodelist[8].value = result.location;
+			    if(result.handover_form)
+			        hf.textContent = `${result.assettag}.pdf`;
+	}
 }
 function reset(){
     nodelist.forEach(ele =>{

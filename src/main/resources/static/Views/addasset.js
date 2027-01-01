@@ -9,20 +9,20 @@ const status = document.getElementById("status");
 const items = document.querySelectorAll('#assetinformation input, #assetinformation select');
 const url = window.location.search;
 const urlparam = new URLSearchParams(url);
-const uid = urlparam.get('id');
-if(uid != null){
-    edit(uid);
+const sid = urlparam.get('id');
+/*if(sid != null){
+    edit(sid);
 }
-async function edit(uid){
-    const res = await fetch(`/user/${uid}`);
-    const result = await res.json();
-    items[0].value = result.employee_id;
-    items[0].disabled = true;
-    items[1].value = result.employee_name;
-	items[2].value = result.password ;
-	items[3].value = result.password ;
-    items[4].value = result.userrole;
-}
+async function edit(sid){
+	const stockdetails = await fetch(`/stocklist/${sid}`);
+	const stockdata = await stockdetails.json();
+	items[0].value = stockdata.assettag;
+	items[1].value = stockdata.assetserialnumber;
+	items[2].value = stockdata.assetmodel;
+	items[3].value = stockdata.location;
+}*/
+
+const formdata = new FormData();
 uploadfile.addEventListener('click',()=>{
     window.location.href = "uploadmultiple.html";
     menuitem1.style.display = "none";
@@ -55,7 +55,7 @@ window.addEventListener('click', ()=>{
     if(assetsmenuitem.style.display == "flex")
         assetsmenuitem.style.display = "none";
 });
-const formdata = new FormData();
+
 async function saveasset(){
 	if(items[0].value == ""){
 		showstatusf("Please Enter Asset Tag","red");
@@ -66,17 +66,21 @@ async function saveasset(){
 	else if(items[2].value == ""){
 		showstatusf("Please Enter Asset Model","red");
 	}	
+	else if (items[3].value == ""){
+		showstatusf("Please Enter Location","red");
+	}
 	else {
     formdata.append("assettag",items[0].value);
     formdata.append("assetserialnumber",items[1].value);
     formdata.append("assetmodel",items[2].value);
+	formdata.append("location",items[3].value);
     try{
     const res = await fetch(`/saveitstock/`,{
         method: "POST",
         body: formdata
     });
     const result = await res.text();
-    if(result === "user created successfully"){
+    if(result === "Stock Details Saved"){
         showstatus(result,"green");
     }
     else
@@ -103,6 +107,6 @@ function showstatus(res,color){
     status.innerHTML = res ;
     setTimeout(()=>{
         status.style.display = "none";
-        window.location.href = "addasset.html";
+        window.location.href = "itstock.html";
     },2000);
 }

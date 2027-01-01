@@ -14,6 +14,7 @@
             <button id = "home" onclick="window.location.href='homepage.html'">Home</button>
             <button id = "addasset" onclick="menuitemview(event)">Add Asset Info</button>
             <button id = "viewasset" onclick="assetsmenu(event)">Assets</button>
+            <button id = "itstock" onclick="window.location.href='itstock.html'">IT Stock</button>
         </div>
         <div class = "menuitem" id = "menuitem">
             <button id ="uploadmultiple">Upload File</button>
@@ -35,6 +36,10 @@
             <div class="assetdata">
                 <label>Asset Model</label>
                 <input type="text" id="assetmodel">
+            </div>
+            <div class="assetdata">
+            	<label>Location</label>
+            	<input type="text" id="location">
             </div>
             <div>
             <button id="saveasset" onclick="saveasset()">Save</button>
