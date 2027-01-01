@@ -64,6 +64,77 @@ window.addEventListener('click', ()=>{
     if(assetsmenuitem.style.display == "flex")
         assetsmenuitem.style.display = "none";
 });
+function generatehandover(){
+    const sid =  nodelist[0].value;
+    const sname =  nodelist[1].value;
+    const dept = nodelist[2].value;
+    const atag = nodelist[3].value;
+    const aname = nodelist[4].value;
+    const amodel = nodelist[5].value;
+    const aserial = nodelist[6].value;
+    const formatdate = new Date().toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                const pdfTemplate = `
+                    <div style="width: 180mm; max-width: 180mm; box-sizing: border-box; margin: 0 auto; font-family: Arial, sans-serif; color: #000;">
+                        <div style="background-color: black; color: rgb(250, 186, 35); height: 75px; line-height: 75px; text-align: center; font-size: 28px; font-weight: bold;">
+                            IT Asset Handover Form
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; width: 95%; padding: 15px; font-size: 22px; font-weight: bold;">
+                            <span>IT Department</span>
+                            <span>Date : ${formatdate}</span>
+                        </div>
+                        <table style="margin-left: 15px; padding: 20px 0; border-bottom: 2px dotted black; width: 95%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 130px; padding: 4px 0;">Staff ID</td>
+                                <td style="width: 15px; padding: 4px 0;">:</td>
+                                <td style="padding: 4px 0;"><strong>${sid}</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 130px; padding: 4px 0;">Staff Name</td>
+                                <td style="width: 15px; padding: 4px 0;">:</td>
+                                <td style="padding: 4px 0;"><strong>${sname}</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 130px; padding: 4px 0;">Department</td>
+                                <td style="width: 15px; padding: 4px 0;">:</td>
+                                <td style="padding: 4px 0;"><strong>${dept}</strong></td>
+                            </tr>
+                        </table>
+                        <div style="position: absolute; top: 60%; left: 50%; transform: translate(-50% ,-50%) rotate(-30deg); font-size: 150px;font-weight: bold; color: rgba(0,0,0,0.12); white-space: nowrap; z-index: 0">
+                            Boutiqaat
+                        </div>
+                        <div style="line-height: 1.5;">
+                            <p style="margin: 20px;">This letter is signed in agreement by you, accepting the following terms and conditions before getting started with your laptop.</p>
+                            <p style="margin: 20px;">1) You have been given <strong style="color: red;">${aname} ${amodel}</strong> with serial no. <strong style="color: red;">${aserial}</strong> and tag no. <strong style="color: red;">${atag}</strong> with its charger in an intact condition.</p>
+                            <p style="margin: 20px;">2) This is the company property, and you possess no right of ownership whatsoever of the <strong style="color: red;">${aname} ${amodel}</strong>.</p>
+                            <p style="margin: 20px;">3) You are requested not to load any personal software or save any such document on the <strong style="color: red;">${aname} ${amodel}</strong> which may alter the efficiency of the <strong style="color: red;">${aname} ${amodel}</strong> and hamper the day-to-day activities which are required to be carried out.</p>
+                            <p style="margin: 20px;">4) In case of retirement from the company services or in case of resignation, we consider it to be your duty to hand over the <strong style="color: red;">${aname} ${amodel}</strong> back to the company in intact condition as when received.</p>
+                            <p style="margin: 20px;">5) In the case of <strong style="color: red;">${aname} ${amodel}</strong> returned in damaged condition, you will be liable to make good the losses and pay the same at your expenses before being relieved from the services.</p>
+                            <p style="margin: 20px;">6) During the course of your usage of the <strong style="color: red;">${aname} ${amodel}</strong>, it will be your responsibility to safeguard, and you shall be held entirely responsible for cases of damage or theft, in which case, you will have to bear the expenses in partial or full.</p>
+                        </div>
+
+                        <div style="margin: 60px 30px 30px 20px; padding: 10px; display: flex; justify-content: space-between; font-weight: bold;">
+                            <span>Staff Signature</span>
+                            <span>IT Staff Name & Signature</span>
+                            <span>IT Manager</span>
+                        </div>
+
+                    </div>
+                `;
+                const options = {
+                    margin: 15,
+                    filename:`${sid}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98},
+                    html2canvas: { scale: 2},
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait'}
+                };
+                html2pdf().set(options).from(pdfTemplate).save();
+}
+
 let result = "" ;
 const formdata = new FormData();
 infile.addEventListener('change',()=>{
