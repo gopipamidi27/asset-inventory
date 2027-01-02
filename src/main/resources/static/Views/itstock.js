@@ -15,6 +15,7 @@ function resultdata(result){
 					   <td>${element.assetserialnumber}</td>
 					   <td>${element.assetmodel}</td>
 					   <td>${element.location}</td>
+					   <td>${element.assettype}</td>
 					   <td><button id="edit" onclick = "editasset('${element.assettag}')">Edit</td>`;
 		itasset.appendChild(row);
 	});

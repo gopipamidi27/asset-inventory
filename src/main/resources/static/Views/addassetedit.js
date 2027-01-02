@@ -26,6 +26,7 @@ async function edit(sid){
 	items[1].disabled = true ;
 	items[2].value = stockdata.assetmodel;
 	items[3].value = stockdata.location;
+	items[4].value = stockdata.assettype;
 	}
 	else{
 		
@@ -36,6 +37,7 @@ async function edit(sid){
 		items[1].value = stockdata.assetserialnumber;
 		items[2].value = stockdata.asset_model;
 		items[3].value = stockdata.location;
+		items[4].value = stockdata.assettype;
 	}
 }
 function assign(){
@@ -87,6 +89,7 @@ async function saveasset(){
     formdata.append("assetserialnumber",items[1].value);
     formdata.append("assetmodel",items[2].value);
 	formdata.append("location",items[3].value);
+	formdata.append("assettype",items[4].value);
     try{
     const res = await fetch(`/updatestock/`,{
         method: "PUT",

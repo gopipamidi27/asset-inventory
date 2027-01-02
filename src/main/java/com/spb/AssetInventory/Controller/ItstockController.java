@@ -23,7 +23,8 @@ public class ItstockController {
 	public ResponseEntity<?> saveitstock(@RequestParam String assettag,
 										 @RequestParam String assetserialnumber,
 										 @RequestParam String assetmodel,
-										 @RequestParam String location){
+										 @RequestParam String location,
+										 @RequestParam String assettype){
 		if(itstockServices.existsByAssettagIgnoreCase(assettag)) {
 			return ResponseEntity.ok("Assettag already registered");
 		}
@@ -35,6 +36,7 @@ public class ItstockController {
 		itstock.setAssetserialnumber(assetserialnumber);
 		itstock.setAssetmodel(assetmodel);
 		itstock.setLocation(location);
+		itstock.setAssettype(assettype);
 		itstockServices.save(itstock);
 		return ResponseEntity.ok("Stock Details Saved");
 		
@@ -57,12 +59,14 @@ public class ItstockController {
 	public ResponseEntity<?> updatedetails(@RequestParam String assettag,
 			 @RequestParam String assetserialnumber,
 			 @RequestParam String assetmodel,
-			 @RequestParam String location){
+			 @RequestParam String location,
+			 @RequestParam String assettype){
 		Itstock itstock = new Itstock();
 		itstock.setAssettag(assettag);
 		itstock.setAssetserialnumber(assetserialnumber);
 		itstock.setAssetmodel(assetmodel);
 		itstock.setLocation(location);
+		itstock.setAssettype(assettype);
 		itstockServices.save(itstock);
 		return ResponseEntity.ok("Stock Details Updated");
 	}

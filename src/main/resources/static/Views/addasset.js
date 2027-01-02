@@ -69,11 +69,15 @@ async function saveasset(){
 	else if (items[3].value == ""){
 		showstatusf("Please Enter Location","red");
 	}
+	else if(items[4].value == ""){
+		showstatusf("PLease Enter Asset Type",red);
+	}
 	else {
     formdata.append("assettag",items[0].value);
     formdata.append("assetserialnumber",items[1].value);
     formdata.append("assetmodel",items[2].value);
 	formdata.append("location",items[3].value);
+	formdata.append("assettype",items[4].value);
     try{
     const res = await fetch(`/saveitstock/`,{
         method: "POST",
