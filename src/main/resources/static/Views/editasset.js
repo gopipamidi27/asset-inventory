@@ -148,7 +148,7 @@ infile.addEventListener('change',()=>{
 async function assets() {
     let res = await fetch(`/inventory/${assttag}`)
 	if(res.ok){
-		movestock.style.display = "block";
+		movestock.style.display = "inline";
     result = await res.json();
     nodelist[0].value = result.employeeid;
     nodelist[1].value = result.employee_name;

@@ -8,6 +8,7 @@ const updateasset = document.getElementById("updateasset");
 const status = document.getElementById("status");
 const items = document.querySelectorAll('#assetinformation input, #assetinformation select');
 const assignbutton = document.getElementById("assign");
+assignbutton.style.display = "none";
 const url = window.location.search;
 const urlparam = new URLSearchParams(url);
 const sid = urlparam.get('id');
@@ -17,6 +18,7 @@ if(sid != null){
 async function edit(sid){
 	let stockdetails = await fetch(`/stocklist/${sid}`);
 	if(stockdetails.ok){
+		assignbutton.style.display = "inline";
 	const stockdata = await stockdetails.json();
 	items[0].value = stockdata.assettag;
 	items[0].disabled = true ;
@@ -26,7 +28,7 @@ async function edit(sid){
 	items[3].value = stockdata.location;
 	}
 	else{
-		assignbutton.style.display = "none";
+		
 		const stock = await fetch(`/inventory/${sid}`);
 		const stockdata = await stock.json();
 		items[0].value = stockdata.assettag;
