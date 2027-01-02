@@ -47,7 +47,10 @@ public class ItstockController {
 	}
 	@GetMapping("/stocklist/{id}")
 	public ResponseEntity<?> stocklistforID(@PathVariable String id){
-		Optional<Itstock> itstock = itstockServices.findById(id);
+		Itstock itstock = itstockServices.findById(id);
+		if(itstock == null ) {
+			return ResponseEntity.ok("No data found with given id ");
+		}
 		return ResponseEntity.ok(itstock);	
 	}
 	@PutMapping("/updatestock/")

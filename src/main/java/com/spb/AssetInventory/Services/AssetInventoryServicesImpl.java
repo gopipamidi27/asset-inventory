@@ -178,6 +178,12 @@ public class AssetInventoryServicesImpl implements AssetInventoyServices {
 		return assetInventoryRepository.existsByAssetserialnumberIgnoreCase(assetserialnumber);
 	}
 
+	@Override
+	public void deleteasset(String id) {
+		assetInventoryRepository.deleteById(id);
+		
+	}
+
 	
 
 	

@@ -32,13 +32,16 @@ a{
     height: 100%;
     background-color:  rgb(19, 108, 175);
 }
-/*button{
-    color: white;
+#generatehandover{
+    color: black;
     background: none;
     border: none;
     padding: 5px;
     cursor: pointer;
-}*/
+}
+#generatehandover:hover{
+	transform : none;
+}
 .menuitem,.assetmenuitem{
     position: relative;
     z-index: 10 ;

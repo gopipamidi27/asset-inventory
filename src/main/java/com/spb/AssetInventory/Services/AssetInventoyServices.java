@@ -20,5 +20,6 @@ public interface AssetInventoyServices {
 	public boolean existsByEmployeeId(String id);
 	public boolean existsByAssetTag(String assettag);
 	public boolean existsByAssetSerialnumber(String assetserialnumber);
+	public void deleteasset(String id);
 
 }

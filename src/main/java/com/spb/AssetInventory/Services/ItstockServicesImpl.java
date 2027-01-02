@@ -19,8 +19,8 @@ public class ItstockServicesImpl implements ItstockServices {
 	}
 
 	@Override
-	public Optional<Itstock> findById(String id) {
-		Optional<Itstock> itstock = itstockRepository.findById(id);
+	public Itstock findById(String id) {
+		Itstock itstock = itstockRepository.findById(id).get();
 		return itstock;
 	}
 

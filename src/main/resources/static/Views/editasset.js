@@ -22,6 +22,8 @@ username.innerHTML = `Welcome ${localStorage.getItem('name')}`;
 const userrole = localStorage.getItem('role');
 const menu1 = document.getElementById("addasset");
 const menu3 = document.getElementById("Users");
+const movestock = document.getElementById("movetostock");
+movestock.style.display = "none";
 if(userrole === 'user'){
     menu1?.style.setProperty('display','none');
     menu3?.style.setProperty('display','none');
@@ -146,6 +148,7 @@ infile.addEventListener('change',()=>{
 async function assets() {
     let res = await fetch(`/inventory/${assttag}`)
 	if(res.ok){
+		movestock.style.display = "block";
     result = await res.json();
     nodelist[0].value = result.employeeid;
     nodelist[1].value = result.employee_name;
@@ -162,6 +165,7 @@ async function assets() {
         hf.textContent = `${result.assettag}.pdf`;
 	}
 	else{
+		
 		const res = await fetch(`/stocklist/${assttag}`);
 			result = await res.json();
 				nodelist[0].value = "";
@@ -259,6 +263,10 @@ async function updateassetdetails(){
     }
     else
         showStatus(statmsg, "red");
+	
+}
+function movetostock(){
+	window.location.href = `addassetedit.html?id=${result.assettag}` ;
 }
 function showStatus(message, color) {
     const rs = document.getElementById('result');

@@ -106,7 +106,6 @@ searchkeyword.addEventListener('input', (event)=>{
 function editasset(id){
     const row = document.getElementById(`row-${id}`);
     const cell = row.getElementsByTagName(`td`);
-    console.log(cell[1].innerText);
     window.location.href = `editasset.html?id=${id}`;
 }
 function exportdata(){

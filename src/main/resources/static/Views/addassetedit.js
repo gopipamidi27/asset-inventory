@@ -7,6 +7,7 @@ const addasset = document.getElementById("singleentry");
 const updateasset = document.getElementById("updateasset");
 const status = document.getElementById("status");
 const items = document.querySelectorAll('#assetinformation input, #assetinformation select');
+const assignbutton = document.getElementById("assign");
 const url = window.location.search;
 const urlparam = new URLSearchParams(url);
 const sid = urlparam.get('id');
@@ -14,7 +15,8 @@ if(sid != null){
     edit(sid);
 }
 async function edit(sid){
-	const stockdetails = await fetch(`/stocklist/${sid}`);
+	let stockdetails = await fetch(`/stocklist/${sid}`);
+	if(stockdetails.ok){
 	const stockdata = await stockdetails.json();
 	items[0].value = stockdata.assettag;
 	items[0].disabled = true ;
@@ -22,6 +24,17 @@ async function edit(sid){
 	items[1].disabled = true ;
 	items[2].value = stockdata.assetmodel;
 	items[3].value = stockdata.location;
+	}
+	else{
+		assignbutton.style.display = "none";
+		const stock = await fetch(`/inventory/${sid}`);
+		const stockdata = await stock.json();
+		items[0].value = stockdata.assettag;
+		items[0].disabled = true ;
+		items[1].value = stockdata.assetserialnumber;
+		items[2].value = stockdata.asset_model;
+		items[3].value = stockdata.location;
+	}
 }
 function assign(){
 	window.location.href = `editasset.html?id=${sid}`;
@@ -83,9 +96,12 @@ async function saveasset(){
     }
     else
         showstatus(result,"red");
-}catch(error){
+	}catch(error){
         status.innerHTML = "failed";
-}
+	}
+	const res1 = await fetch(`/delete/${items[0].value}`,{
+				method: "DELETE"
+	});
 }
 }
 let statusf;
